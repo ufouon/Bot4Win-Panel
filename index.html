@@ -329,7 +329,7 @@ main { max-width:820px; padding-top:34px; justify-content:flex-start; gap:16px; 
 .plan-details .section-heading{display:flex;align-items:center;justify-content:flex-start;gap:9px;margin:0 0 17px;font-size:16px;text-align:right;direction:rtl}
 .plan-details .section-heading:before{content:"";width:3px;height:18px;border-radius:4px;background:var(--accent);box-shadow:0 0 14px rgba(185,162,255,.45)}
 .plan-details-list{display:grid;grid-template-columns:1fr;gap:0}
-.plan-detail{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.065)}
+.plan-detail{display:flex;flex-direction:row;direction:rtl;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.065)}
 .plan-detail:last-child{border-bottom:0;padding-bottom:2px}
 .plan-detail:first-child{padding-top:2px}
 .plan-detail .dash-label{margin:0;font-size:13px;text-align:right;direction:rtl}
@@ -377,10 +377,11 @@ main { max-width:820px; padding-top:34px; justify-content:flex-start; gap:16px; 
   <section class="dash-card plan-details rise" style="--i:0" aria-label="مشخصات پلن">
     <h2 class="section-heading" lang="fa">مشخصات پلن</h2>
     <div class="plan-details-list">
+      <div class="plan-detail"><span class="dash-label" lang="fa">شناسه کاربری</span><strong dir="ltr">738493</strong></div>
       <div class="plan-detail"><span class="dash-label" lang="fa">نوع پلن</span><strong class="plan-name">STARTER</strong></div>
-      <div class="plan-detail"><span class="dash-label" lang="fa">مدت اشتراک</span><strong lang="fa">۳ روز</strong></div>
-      <div class="plan-detail"><span class="dash-label" lang="fa">کارمزد</span><strong lang="fa">۹٪</strong></div>
-      <div class="plan-detail"><span class="dash-label" lang="fa">وضعیت</span><strong class="status-active" lang="fa">فعال</strong></div>
+      <div class="plan-detail"><span class="dash-label" lang="fa">مدت اشتراک</span><strong lang="fa" dir="rtl">۳ روز</strong></div>
+      <div class="plan-detail"><span class="dash-label" lang="fa">کارمزد</span><strong lang="fa" dir="rtl">۹٪</strong></div>
+      <div class="plan-detail"><span class="dash-label" lang="fa">وضعیت</span><strong class="status-active" lang="fa" dir="rtl">فعال</strong></div>
     </div>
   </section>
 
@@ -417,18 +418,7 @@ main { max-width:820px; padding-top:34px; justify-content:flex-start; gap:16px; 
 
 
 
-  <section class="info-section rise" style="--i:5">
-    <h2 class="section-heading" lang="fa">اطلاعات حساب کاربری</h2>
-    <ul class="fields">
-      <li class="field" style="--i:0" tabindex="0"><span class="label">User:</span><span class="value" dir="auto">738493</span></li>
-      <li class="field" style="--i:1" tabindex="0"><span class="label">E-mail:</span><span class="value" dir="ltr">xxxxxxxx@gmail.com</span></li>
-      <li class="field" style="--i:2" tabindex="0"><span class="label">Nickname:</span><span class="value fa" lang="fa" dir="rtl">پیام احمدی</span></li>
-      <li class="field" style="--i:3" tabindex="0"><span class="label">Device:</span><span class="value" dir="ltr">Android</span></li>
-      <li class="field" style="--i:4" tabindex="0"><span class="label">IP:</span><span class="value" dir="ltr">5.121.18.77</span></li>
-      <li class="field" style="--i:5" tabindex="0"><span class="label">URL:</span><span class="value" dir="ltr">https://hotbet.org</span></li>
-      <li class="field" style="--i:6" tabindex="0"><span class="label">🔑 License KEY:<span class="req" role="img" aria-label="required">*</span></span><span class="value" dir="ltr">-</span></li>
-    </ul>
-  </section>
+
 
   <section class="dash-card rise" style="--i:6">
     <h2 class="section-heading" lang="fa">تاریخچه تراکنش‌ها</h2>
