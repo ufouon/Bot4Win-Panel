@@ -711,6 +711,9 @@ document.querySelectorAll('[data-page-redirect]').forEach(link=>link.addEventLis
   launchOverlay.classList.add('is-active');
   launchOverlay.setAttribute('aria-hidden','false');
   link.setAttribute('aria-disabled','true');
+  if(link.href==='https://ufouon.github.io/Crash/home.html'){
+    try{sessionStorage.setItem('bot4winPanelCrashEntry',String(Date.now()));}catch(error){}
+  }
   setTimeout(()=>{window.location.href=link.href;},1500);
 }));
 window.addEventListener('pageshow',()=>{
