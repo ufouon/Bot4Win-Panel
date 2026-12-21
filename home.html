@@ -440,8 +440,8 @@ main { max-width:820px; padding-top:34px; justify-content:flex-start; gap:16px; 
 /* Short loading feedback before navigation and actions */
 .is-loading{position:relative!important;pointer-events:none!important;color:transparent!important}
 .is-loading *{visibility:hidden!important}
-.is-loading::after{content:"...";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 25px/1 var(--font);letter-spacing:4px;animation:loadingDots .65s steps(4,end) infinite}
-@keyframes loadingDots{0%{clip-path:inset(0 75% 0 0)}25%{clip-path:inset(0 50% 0 0)}50%{clip-path:inset(0 25% 0 0)}75%,100%{clip-path:inset(0 0 0 0)}}
+.is-loading::after{content:"...";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 25px/1 var(--font);letter-spacing:4px;animation:loadingDots 1.05s cubic-bezier(.4,0,.2,1) infinite;will-change:clip-path}
+@keyframes loadingDots{0%,100%{clip-path:inset(0 75% 0 0);opacity:.55}25%{clip-path:inset(0 50% 0 0);opacity:.8}50%{clip-path:inset(0 25% 0 0);opacity:1}75%{clip-path:inset(0 0 0 0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.is-loading::after{animation:none}}
 </style>
 </head>
@@ -577,7 +577,7 @@ const exitDialog=document.getElementById('exitDialog');
 const waitForLoading=element=>new Promise(resolve=>{
   element.classList.add('is-loading');
   element.setAttribute('aria-busy','true');
-  setTimeout(()=>{element.classList.remove('is-loading');element.removeAttribute('aria-busy');resolve();},500);
+  setTimeout(()=>{element.classList.remove('is-loading');element.removeAttribute('aria-busy');resolve();},1000);
 });
 document.querySelectorAll('[data-popup]').forEach(button=>{
   const dialog=document.getElementById(button.dataset.popup);
