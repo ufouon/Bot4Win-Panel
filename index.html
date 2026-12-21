@@ -262,6 +262,16 @@ main {
 @media (max-width: 360px) {
   .field { gap: 12px; padding: 6px 14px; }
 }
+
+/* Exit confirmation dialog */
+.exit-dialog { width:min( calc(100% - 36px), 360px ); padding:26px; border:1px solid rgba(255,255,255,.13); border-radius:22px; color:var(--ink); background:linear-gradient(160deg,rgba(35,25,55,.96),rgba(13,9,23,.97)); box-shadow:0 24px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1); -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); text-align:center; }
+.exit-dialog::backdrop { background:rgba(3,2,8,.68); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+.exit-dialog p { font-family:var(--font-fa); font-size:16px; line-height:1.9; margin:0 0 20px; }
+.dialog-actions { display:flex; gap:10px; }
+.dialog-actions button { flex:1; min-height:46px; border-radius:13px; font-family:var(--font-fa); font-weight:600; cursor:pointer; }
+.dialog-yes { border:1px solid rgba(255,110,125,.3); color:#fff; background:rgba(190,55,75,.22); }
+.dialog-no { border:1px solid rgba(185,162,255,.25); color:var(--ink); background:rgba(255,255,255,.07); }
+
 </style>
 </head>
 <body>
@@ -270,7 +280,7 @@ main {
 
 <header>
   <div class="brand" aria-label="Bot4Win">Bot<b>4</b><span>Win</span></div>
-  <button class="exit" type="button" lang="fa" dir="rtl">خروج</button>
+  <button class="exit" id="exitButton" type="button" lang="fa" dir="rtl">خروج</button>
 </header>
 
 <main>
@@ -303,5 +313,19 @@ main {
     </button>
   </div>
 </main>
+<dialog class="exit-dialog" id="exitDialog" aria-labelledby="exitQuestion">
+  <p id="exitQuestion" lang="fa" dir="rtl">آیا از خروج از حساب کاربری خود اطمینان دارید؟</p>
+  <div class="dialog-actions">
+    <button class="dialog-yes" id="confirmExit" type="button" lang="fa">بله</button>
+    <button class="dialog-no" id="cancelExit" type="button" lang="fa">خیر</button>
+  </div>
+</dialog>
+<script>
+const exitDialog=document.getElementById('exitDialog');
+document.getElementById('exitButton').addEventListener('click',()=>exitDialog.showModal());
+document.getElementById('cancelExit').addEventListener('click',()=>exitDialog.close());
+document.getElementById('confirmExit').addEventListener('click',()=>{window.location.href='./login.html';});
+exitDialog.addEventListener('click',event=>{if(event.target===exitDialog)exitDialog.close();});
+</script>
 </body>
 </html>
