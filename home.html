@@ -656,8 +656,13 @@ document.querySelectorAll('[data-explosion-redirect]').forEach(link=>link.addEve
   launchOverlay.classList.add('is-active');
   launchOverlay.setAttribute('aria-hidden','false');
   link.setAttribute('aria-disabled','true');
-  setTimeout(()=>{window.location.href=link.href;},2000);
+  setTimeout(()=>{window.location.href=link.href;},1500);
 }));
+window.addEventListener('pageshow',()=>{
+  launchOverlay.classList.remove('is-active');
+  launchOverlay.setAttribute('aria-hidden','true');
+  document.querySelectorAll('[data-explosion-redirect]').forEach(link=>link.removeAttribute('aria-disabled'));
+});
 </script>
 </body>
 </html>
