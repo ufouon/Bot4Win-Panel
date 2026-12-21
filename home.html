@@ -598,14 +598,14 @@ main { max-width:820px; padding-top:34px; justify-content:flex-start; gap:16px; 
   </section>
 
   <section class="bot-links rise" style="--i:3" aria-label="ربات‌ها">
-    <a class="bot-link explosion-link" href="https://ufouon.github.io/Crash/home.html" data-explosion-redirect lang="fa" dir="rtl">
+    <a class="bot-link explosion-link" href="https://ufouon.github.io/Crash/home.html" data-page-redirect lang="fa" dir="rtl">
       
       <span>ربات انفجار💣</span>
     </a>
-    <button class="bot-link poop-link" type="button" data-popup="poopDialog" lang="fa" dir="rtl">
+    <a class="bot-link poop-link" href="https://ufouon.github.io/Crash/poop-subscription.html" data-page-redirect lang="fa" dir="rtl">
       
       <span>ربات پوپ💩</span>
-    </button>
+    </a>
   </section>
 </main>
 <dialog class="club-dialog rules-dialog" id="rulesDialog" aria-labelledby="rulesTitle">
@@ -625,14 +625,7 @@ main { max-width:820px; padding-top:34px; justify-content:flex-start; gap:16px; 
     </ol>
   </div>
 </dialog>
-<dialog class="club-dialog" id="poopDialog" aria-labelledby="poopTitle">
-  <button class="club-dialog-close" type="button" aria-label="بستن">×</button>
-  <h2 id="poopTitle" lang="fa" dir="rtl">ربات پوپ 💩 (Poop V.5)</h2>
-  <div class="club-dialog-content" lang="fa" dir="rtl">
-    <p>ربات پوپ 💩 (Poop V.5) تنها در نسخهٔ درون‌مرورگری ارائه می‌شود. برای تکمیل مراحل فعال‌سازی و دریافت فایل‌های موردنیاز، با اکانت پشتیبانی ارتباط بگیرید.</p>
-    <a class="poop-support-link" href="https://t.me/bot4winSup" target="_blank" rel="noopener">پشتیبانی 📨</a>
-  </div>
-</dialog>
+
 <dialog class="club-dialog" id="tutorialsDialog" aria-labelledby="tutorialsTitle">
   <button class="club-dialog-close" type="button" aria-label="بستن">×</button>
   <h2 id="tutorialsTitle" lang="fa" dir="rtl">آموزش‌ها</h2>
@@ -712,7 +705,7 @@ document.getElementById('cancelExit').addEventListener('click',()=>exitDialog.cl
 document.getElementById('confirmExit').addEventListener('click',()=>{window.location.href='./login.html';});
 exitDialog.addEventListener('click',event=>{if(event.target===exitDialog)exitDialog.close();});
 const launchOverlay=document.getElementById('launchOverlay');
-document.querySelectorAll('[data-explosion-redirect]').forEach(link=>link.addEventListener('click',event=>{
+document.querySelectorAll('[data-page-redirect]').forEach(link=>link.addEventListener('click',event=>{
   event.preventDefault();
   if(launchOverlay.classList.contains('is-active')) return;
   launchOverlay.classList.add('is-active');
@@ -723,7 +716,7 @@ document.querySelectorAll('[data-explosion-redirect]').forEach(link=>link.addEve
 window.addEventListener('pageshow',()=>{
   launchOverlay.classList.remove('is-active');
   launchOverlay.setAttribute('aria-hidden','true');
-  document.querySelectorAll('[data-explosion-redirect]').forEach(link=>link.removeAttribute('aria-disabled'));
+  document.querySelectorAll('[data-page-redirect]').forEach(link=>link.removeAttribute('aria-disabled'));
 });
 </script>
 </body>
