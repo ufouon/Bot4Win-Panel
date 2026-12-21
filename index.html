@@ -264,7 +264,7 @@ main {
 }
 
 /* Exit confirmation dialog */
-.exit-dialog { width:min( calc(100% - 36px), 360px ); padding:26px; border:1px solid rgba(255,255,255,.13); border-radius:22px; color:var(--ink); background:linear-gradient(160deg,rgba(35,25,55,.96),rgba(13,9,23,.97)); box-shadow:0 24px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1); -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); text-align:center; }
+.exit-dialog { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); margin:0; width:min(360px, calc(100vw - 40px)); max-width:calc(100vw - 40px); padding:26px; border:1px solid rgba(255,255,255,.13); border-radius:22px; color:var(--ink); background:linear-gradient(160deg,rgba(35,25,55,.96),rgba(13,9,23,.97)); box-shadow:0 24px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1); -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); text-align:center; }
 .exit-dialog::backdrop { background:rgba(3,2,8,.68); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
 .exit-dialog p { font-family:var(--font-fa); font-size:16px; line-height:1.9; margin:0 0 20px; }
 .dialog-actions { display:flex; gap:10px; }
