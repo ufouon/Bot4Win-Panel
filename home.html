@@ -411,6 +411,24 @@ main { max-width:820px; padding-top:34px; justify-content:flex-start; gap:16px; 
 .support-link:hover{background:rgba(185,162,255,.17)}
 @media(max-width:520px){.plan-details{padding:18px 18px}.account-summary{padding:11px 12px;gap:4px}.account-summary-item{gap:4px}.account-summary-item .dash-label{font-size:11px}.account-summary-item strong{font-size:13px}.plan-details-list{gap:0}.plan-detail{gap:12px}.plan-detail strong{font-size:15px}.plan-detail .plan-name{font-size:17px}.stat-card{min-height:78px;padding:13px 14px}.stat-card .dash-value{font-size:16px}.fee-line{padding:13px 16px}}
 
+
+/* Customer bot shortcuts */
+.bot-links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bot-link{position:relative;min-height:86px;padding:17px 18px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,255,255,.13);border-radius:17px;color:#fff;text-decoration:none;font:600 15px var(--font-fa);-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 34px -24px rgba(0,0,0,.8);transition:filter .2s,transform .15s}
+.bot-link:hover{filter:brightness(1.13)}.bot-link:active{transform:scale(.99)}
+.bot-link svg{width:24px;height:24px;flex:none}
+.explosion-link{background:linear-gradient(145deg,rgba(245,158,11,.24),rgba(194,91,12,.13));border-color:rgba(251,191,36,.2);color:#ffe5b0}
+.poop-link{background:linear-gradient(145deg,rgba(168,85,247,.23),rgba(91,33,182,.13));border-color:rgba(196,181,253,.2);color:#eadcff}
+.bot-link-arrow{position:absolute;left:14px;color:rgba(255,255,255,.5);font-size:17px}
+.discount-title{display:flex;align-items:center;justify-content:center;gap:9px}
+.active-dot{width:9px;height:9px;display:inline-block;flex:none;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:activePulse 1.5s ease-out infinite}
+@keyframes activePulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.65);opacity:1}70%{box-shadow:0 0 0 8px rgba(74,222,128,0);opacity:.85}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);opacity:1}}
+.copy-code{align-items:center;text-align:center;min-height:54px}
+.copy-code>span:first-child{font:600 14px var(--font-fa);color:#e8ddff}
+.invite-description{line-height:2.15!important;text-align:justify}
+@media(max-width:520px){.bot-links{gap:9px}.bot-link{min-height:76px;padding:14px 10px;font-size:13px;gap:7px}.bot-link svg{width:21px;height:21px}.bot-link-arrow{left:9px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.active-dot{animation:none}}
+
 </style>
 </head>
 <body>
@@ -487,27 +505,17 @@ main { max-width:820px; padding-top:34px; justify-content:flex-start; gap:16px; 
     </a>
   </section>
 
-  <section class="rise" style="--i:3">
-    <div class="stats-grid">
-      <div class="dash-card stat-card"><span class="dash-label" lang="fa">مجموع واریز</span><strong class="dash-value" lang="fa" dir="rtl">۰ تومان</strong></div>
-      <div class="dash-card stat-card"><span class="dash-label" lang="fa">مجموع برداشت</span><strong class="dash-value" lang="fa" dir="rtl">۰ تومان</strong></div>
-    </div>
-    <div class="fee-line" style="margin-top:10px">
-      <span class="fee-line-label" lang="fa">کارمزد:</span>
-      <strong class="fee-line-value">۰ تومان</strong>
-    </div>
-    <button class="settlement-button" id="settlementButton" type="button" lang="fa" style="margin-top:10px">
-      <span aria-hidden="true">↗</span> تسویه کارمزد
-    </button>
-  </section>
-
-
-
-
-
-  <section class="dash-card rise" style="--i:6">
-    <h2 class="section-heading" lang="fa">تاریخچه تراکنش‌ها</h2>
-    <div class="history-empty" lang="fa"><strong>هنوز تراکنشی ثبت نشده است</strong>پس از انجام اولین واریز یا برداشت، سوابق این بخش نمایش داده می‌شود.</div>
+  <section class="bot-links rise" style="--i:3" aria-label="ربات‌ها">
+    <a class="bot-link explosion-link" href="#" data-pending-bot="explosion" lang="fa" dir="rtl">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4M4.93 19.07l2.83-2.83M12 18v4M19.07 19.07l-2.83-2.83M18 12h4M19.07 4.93l-2.83 2.83"/><path d="m12 7 1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5L12 7Z"/></svg>
+      <span>ربات انفجار</span>
+      <span class="bot-link-arrow" aria-hidden="true">←</span>
+    </a>
+    <a class="bot-link poop-link" href="#" data-pending-bot="poop" lang="fa" dir="rtl">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5c-2.2 0-3.5-1.4-3.5-3.2 0-1.6 1.1-2.8 2.8-3.1-.4-2.8 1.5-5.2 4.5-5.2 2.2 0 3.8 1.4 4.2 3.4 2.6.1 4.2 1.8 4.2 4 0 2.3-1.8 4.1-4.2 4.1H7Z"/><path d="M9 14h.01M15 14h.01M10 17c1.2.8 2.8.8 4 0"/></svg>
+      <span>ربات پوپ</span>
+      <span class="bot-link-arrow" aria-hidden="true">←</span>
+    </a>
   </section>
 </main>
 <dialog class="club-dialog" id="rulesDialog" aria-labelledby="rulesTitle">
@@ -522,33 +530,28 @@ main { max-width:820px; padding-top:34px; justify-content:flex-start; gap:16px; 
 </dialog>
 <dialog class="club-dialog" id="discountDialog" aria-labelledby="discountTitle">
   <button class="club-dialog-close" type="button" aria-label="بستن">×</button>
-  <h2 id="discountTitle" lang="fa" dir="rtl">تخفیف‌های فعال:</h2>
+  <h2 id="discountTitle" class="discount-title" lang="fa" dir="rtl"><span class="active-dot" aria-hidden="true"></span>تخفیف‌های فعال:</h2>
   <div class="club-dialog-content" lang="fa" dir="rtl">
     <p class="discount-offer">🎁 20% تخفیف به مناسبت شب یلدا</p>
     <button class="copy-code" type="button" data-copy="YALDA20" aria-label="کپی کد تخفیف">
-      <span>کد تخفیف: <strong dir="ltr">YALDA20</strong></span>
+      <span>کپی کد تخفیف</span>
       <span class="copy-hint">برای کپی لمس کن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span>
     </button>
-    <p class="discount-expiry">اعتبار تا: 7 دی</p>
+    <p class="discount-expiry">تاریخ انقضا: 7 دی</p>
   </div>
 </dialog>
 <dialog class="club-dialog" id="inviteDialog" aria-labelledby="inviteTitle">
   <button class="club-dialog-close" type="button" aria-label="بستن">×</button>
   <h2 id="inviteTitle" lang="fa" dir="rtl">دعوت دوستان</h2>
   <div class="club-dialog-content" lang="fa" dir="rtl">
-    <p>به ازای دعوت هر کاربر، ۱ روز به اعتبار اشتراک شما اضافه می‌شود.</p>
+    <p class="invite-description">با دعوت از دوستانت و معرفی باشگاه به آن‌ها، از مزایای بیشتری بهره‌مند شو! به‌ازای هر کاربر جدیدی که با کد اختصاصی تو دعوت شود، یک روز به اعتبار اشتراکت اضافه می‌کنیم. دوستات رو دعوت کن و مدت بیشتری از امکانات ویژه باشگاه استفاده کن!</p>
     <button class="copy-code" type="button" data-copy="U7k29x" aria-label="کپی کد دعوت">
-      <span>کد دعوت: <strong dir="ltr">U7k29x</strong></span>
+      <span>کپی کد دعوت</span>
       <span class="copy-hint">برای کپی لمس کن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span>
     </button>
   </div>
 </dialog>
-<dialog class="settlement-dialog" id="settlementDialog" aria-labelledby="settlementMessage">
-  <button class="settlement-close" id="closeSettlement" type="button" aria-label="بستن">×</button>
-  <p class="settlement-message" id="settlementMessage" lang="fa" dir="rtl">برای تسویه کارمزد، لطفاً با تیم پشتیبانی در ارتباط باشید.</p>
-  <a class="support-link" href="https://t.me/bot4winSup" target="_blank" rel="noopener" lang="fa">پشتیبانی 📨</a>
-</dialog>
-<dialog class="exit-dialog" id="exitDialog" aria-labelledby="exitQuestion">
+remove settlement dialog<dialog class="exit-dialog" id="exitDialog" aria-labelledby="exitQuestion">
   <p id="exitQuestion" lang="fa" dir="rtl">آیا از خروج از حساب کاربری خود اطمینان دارید؟</p>
   <div class="dialog-actions">
     <button class="dialog-yes" id="confirmExit" type="button" lang="fa">بله</button>
@@ -586,15 +589,12 @@ document.querySelectorAll('.copy-code').forEach(button=>{
     setTimeout(()=>{hint.innerHTML=original;button.classList.remove('copied');},1600);
   });
 });
-const settlementDialog=document.getElementById('settlementDialog');
-document.getElementById('settlementButton').addEventListener('click',()=>settlementDialog.showModal());
-document.getElementById('closeSettlement').addEventListener('click',()=>settlementDialog.close());
-settlementDialog.addEventListener('click',event=>{if(event.target===settlementDialog)settlementDialog.close();});
-const exitDialog=document.getElementById('exitDialog');
+remove settlement JSconst exitDialog=document.getElementById('exitDialog');
 document.getElementById('exitButton').addEventListener('click',()=>exitDialog.showModal());
 document.getElementById('cancelExit').addEventListener('click',()=>exitDialog.close());
 document.getElementById('confirmExit').addEventListener('click',()=>{window.location.href='./login.html';});
 exitDialog.addEventListener('click',event=>{if(event.target===exitDialog)exitDialog.close();});
+document.querySelectorAll('[data-pending-bot]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();}));
 </script>
 </body>
 </html>
